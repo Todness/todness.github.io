@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jupediacal · Developer</title>
+<meta name="description" content="Personal developer page: learning to code, and a self-hosted Minecraft server with EaglerXServer.">
+<style>
+  :root {
+    --bg: #0f1115;
+    --panel: #171a21;
+    --line: #262b36;
+    --text: #e6e8ee;
+    --muted: #9aa3b2;
+    --accent: #5fd38d;
+    --accent2: #6aa9ff;
+    --mono: ui-monospace, "Cascadia Code", "JetBrains Mono", Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    line-height: 1.7;
+  }
+  a { color: var(--accent2); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 0 22px; }
+
+  /* nav */
+  nav {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(15,17,21,.85);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 56px; }
+  .brand { font-family: var(--mono); font-weight: 700; color: var(--accent); }
+  .links { display: flex; gap: 18px; align-items: center; font-size: 14px; }
+  .links a { color: var(--muted); }
+  .links a:hover { color: var(--text); text-decoration: none; }
+  #lang {
+    background: none; border: 1px solid var(--line); color: var(--text);
+    border-radius: 6px; padding: 3px 10px; cursor: pointer; font-size: 13px;
+  }
+  #lang:hover { border-color: var(--accent); }
+
+  /* hero */
+  header { padding: 80px 0 56px; }
+  .prompt { font-family: var(--mono); color: var(--muted); font-size: 14px; }
+  .prompt b { color: var(--accent); font-weight: 400; }
+  h1 { font-size: clamp(32px, 6vw, 48px); margin: 10px 0 12px; line-height: 1.2; }
+  .lead { color: var(--muted); font-size: 18px; max-width: 620px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+  .tag {
+    font-family: var(--mono); font-size: 12px; color: var(--accent);
+    border: 1px solid #2c4a39; background: #142219; border-radius: 999px; padding: 3px 11px;
+  }
+
+  section { padding: 44px 0; border-top: 1px solid var(--line); }
+  h2 { font-size: 22px; margin: 0 0 18px; }
+  h2::before { content: "## "; color: var(--accent); font-family: var(--mono); }
+  h3 { font-size: 17px; margin: 26px 0 8px; }
+  p { margin: 0 0 12px; }
+  .muted { color: var(--muted); }
+
+  /* cards */
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; }
+  .card .k { font-family: var(--mono); font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+  .card .v { font-size: 15px; margin-top: 4px; }
+
+  /* architecture diagram */
+  .arch {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
+    padding: 18px; margin: 18px 0; overflow-x: auto;
+  }
+  .arch pre { margin: 0; font-family: var(--mono); font-size: 13px; color: var(--text); line-height: 1.55; }
+  .arch .g { color: var(--accent); }
+  .arch .b { color: var(--accent2); }
+
+  /* timeline */
+  .steps { list-style: none; padding: 0; margin: 0; counter-reset: s; }
+  .steps li {
+    position: relative; padding: 0 0 22px 44px; counter-increment: s;
+    border-left: 2px solid var(--line); margin-left: 14px;
+  }
+  .steps li:last-child { border-left-color: transparent; }
+  .steps li::before {
+    content: counter(s); position: absolute; left: -15px; top: 0;
+    width: 28px; height: 28px; border-radius: 50%;
+    background: var(--panel); border: 2px solid var(--accent); color: var(--accent);
+    font: 700 13px/24px var(--mono); text-align: center;
+  }
+  .steps li.todo::before { border-color: var(--line); color: var(--muted); }
+  .steps h4 { margin: 0 0 4px; font-size: 16px; }
+  .steps p { color: var(--muted); font-size: 15px; }
+
+  code { font-family: var(--mono); font-size: .9em; background: #1e222b; padding: 1px 6px; border-radius: 4px; }
+  pre.code {
+    background: #0b0d11; border: 1px solid var(--line); border-radius: 8px;
+    padding: 14px 16px; overflow-x: auto; font-family: var(--mono); font-size: 13px; margin: 10px 0 14px;
+  }
+  pre.code .c { color: #6b7385; }
+
+  ul.list { padding-left: 20px; margin: 0; }
+  ul.list li { margin-bottom: 6px; }
+
+  footer { border-top: 1px solid var(--line); padding: 30px 0 50px; color: var(--muted); font-size: 14px; }
+
+  /* language switch */
+  [data-lang="zh"] .en { display: none; }
+  [data-lang="en"] .zh { display: none; }
+</style>
+</head>
+<body data-lang="en">
+
+<nav>
+  <div class="wrap">
+    <span class="brand">~/jupediacal</span>
+    <div class="links">
+      <a href="#about"><span class="en">About</span><span class="zh">关于</span></a>
+      <a href="#project"><span class="en">Project</span><span class="zh">项目</span></a>
+      <a href="#learned"><span class="en">Notes</span><span class="zh">笔记</span></a>
+      <button id="lang" type="button">中文</button>
+    </div>
+  </div>
+</nav>
+
+<header>
+  <div class="wrap">
+    <div class="prompt"><b>$</b> whoami</div>
+    <h1>Jupediacal</h1>
+    <p class="lead">
+      <span class="en">Learning to code by building real things. Right now: running my own Minecraft server on an old laptop, playable straight from the browser.</span>
+      <span class="zh">通过动手做真实的东西来学编程。目前在做的：用一台旧笔记本搭自己的 Minecraft 服务器，并且可以直接在浏览器里玩。</span>
+    </p>
+    <div class="tags">
+      <span class="tag">Linux</span>
+      <span class="tag">Bash</span>
+      <span class="tag">Java</span>
+      <span class="tag">Minecraft</span>
+      <span class="tag">Self-hosting</span>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap">
+    <h2><span class="en">About</span><span class="zh">关于我</span></h2>
+    <p class="en">I started learning programming recently. My goals are to understand how Minecraft works under the hood and eventually write my own mods, and to explore game modding more broadly. Later I may move toward cybersecurity.</p>
+    <p class="zh">我最近开始学编程。目标是弄懂 Minecraft 的底层原理、最终写出自己的模组，并更广泛地研究游戏改造。以后可能会往网络安全方向发展。</p>
+    <p class="en">I learn best by doing, so this site documents the projects I'm working on.</p>
+    <p class="zh">我觉得动手是最好的学习方式，所以这个网站用来记录我正在做的项目。</p>
+  </div>
+</section>
+
+<section id="project">
+  <div class="wrap">
+    <h2><span class="en">Project: Home Minecraft Server with EaglerXServer</span><span class="zh">项目：用 EaglerXServer 搭建家用 Minecraft 服务器</span></h2>
+    <p class="en">I turned an old Dell laptop into a dedicated Minecraft server. With <b>EaglerXServer</b>, players can join not only from the normal Java client but also directly from a web browser using Eaglercraft — no install needed.</p>
+    <p class="zh">我把一台旧的 Dell 笔记本改造成了专用的 Minecraft 服务器。借助 <b>EaglerXServer</b>，玩家不仅可以用普通的 Java 版客户端进入，还可以通过 Eaglercraft 直接在网页浏览器里加入，不需要安装任何东西。</p>
+
+    <div class="grid" style="margin-top:20px">
+      <div class="card"><div class="k">Hardware</div><div class="v">Intel i5-7200U · 8 GB RAM · 256 GB SSD</div></div>
+      <div class="card"><div class="k">OS</div><div class="v">Ubuntu Server</div></div>
+      <div class="card"><div class="k">Server</div><div class="v">Fabric + Carpet</div></div>
+      <div class="card"><div class="k">Web clients</div><div class="v">EaglerXServer (Eaglercraft)</div></div>
+    </div>
+
+    <h3><span class="en">How it fits together</span><span class="zh">整体结构</span></h3>
+    <div class="arch"><pre>
+  <span class="b">[ Java client ]</span> ─────────┐
+                             ├──►  <span class="g">Fabric server + EaglerXServer</span>
+  <span class="b">[ Browser / Eaglercraft ]</span> ─┘          │
+                                       ▼
+                         <span class="g">Ubuntu Server</span> on an old Dell laptop
+                                       ▲
+                     <span class="b">MCDReforged</span> (server management)
+</pre></div>
+
+    <h3><span class="en">Build log</span><span class="zh">搭建过程</span></h3>
+    <ol class="steps">
+      <li>
+        <h4><span class="en">Replace Windows with Ubuntu Server</span><span class="zh">把 Windows 换成 Ubuntu Server</span></h4>
+        <p class="en">The laptop came with preinstalled bloatware. I made a bootable USB, wiped it and installed Ubuntu Server, then managed it over SSH from my main PC.</p>
+        <p class="zh">这台笔记本自带很多预装软件。我做了一个启动 U 盘，清空硬盘装上 Ubuntu Server，之后从主电脑通过 SSH 远程管理。</p>
+      </li>
+      <li>
+        <h4><span class="en">Set up the Fabric server</span><span class="zh">搭建 Fabric 服务器</span></h4>
+        <p class="en">Installed Java, ran the Fabric server installer and added the Carpet mod for technical-Minecraft features.</p>
+        <p class="zh">安装 Java，运行 Fabric 服务端安装器，并加入 Carpet 模组，用于生电相关功能。</p>
+        <pre class="code"><span class="c"># start the server with a fixed heap size</span>
+java -Xms2G -Xmx4G -jar fabric-server-launch.jar nogui</pre>
+      </li>
+      <li>
+        <h4><span class="en">Add EaglerXServer for browser players</span><span class="zh">加入 EaglerXServer，支持浏览器玩家</span></h4>
+        <p class="en">EaglerXServer accepts Eaglercraft connections over WebSocket, so friends can join from a browser tab while Java players connect as usual.</p>
+        <p class="zh">EaglerXServer 通过 WebSocket 接受 Eaglercraft 的连接，所以朋友可以直接在浏览器标签页里加入，Java 版玩家则照常连接。</p>
+      </li>
+      <li>
+        <h4><span class="en">Manage it with MCDReforged</span><span class="zh">用 MCDReforged 管理服务器</span></h4>
+        <p class="en">MCDReforged wraps the server process so I can restart, back up and run plugins without touching the server itself.</p>
+        <p class="zh">MCDReforged 包裹服务器进程，让我可以重启、备份和运行插件，而不用直接动服务器本身。</p>
+      </li>
+      <li class="todo">
+        <h4><span class="en">Next: a multi-server network with Velocity</span><span class="zh">下一步：用 Velocity 组建多服务器网络</span></h4>
+        <p class="en">Planned: survival, creative and mirror servers on 1.12.2, linked through a Velocity proxy.</p>
+        <p class="zh">计划：在 1.12.2 上开生存服、创造服和镜像服，通过 Velocity 代理连在一起。</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section id="learned">
+  <div class="wrap">
+    <h2><span class="en">What I learned</span><span class="zh">学到的东西</span></h2>
+    <ul class="list en">
+      <li>Installing and running a headless Linux server, and working only from the terminal</li>
+      <li>SSH, file permissions, and moving files between machines</li>
+      <li>How Java memory flags affect a game server on limited RAM</li>
+      <li>Networking basics: ports, port forwarding, public vs. private IPs, DNS records</li>
+      <li>Writing small Bash scripts to start and manage servers</li>
+    </ul>
+    <ul class="list zh">
+      <li>安装和运行无图形界面的 Linux 服务器，完全在终端里操作</li>
+      <li>SSH、文件权限，以及在不同电脑之间传文件</li>
+      <li>在内存有限时，Java 内存参数怎样影响游戏服务器</li>
+      <li>网络基础：端口、端口转发、公网和内网 IP、DNS 记录</li>
+      <li>写简单的 Bash 脚本来启动和管理服务器</li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span class="en">Built by hand and hosted on GitHub Pages.</span>
+    <span class="zh">手写代码，托管在 GitHub Pages。</span>
+    · <a href="https://github.com/Todness">GitHub</a>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var body = document.body;
+    var btn = document.getElementById('lang');
+    var saved = null;
+    try { saved = localStorage.getItem('lang'); } catch (e) {}
+    if (saved === 'zh' || saved === 'en') body.dataset.lang = saved;
+    function sync() {
+      btn.textContent = body.dataset.lang === 'en' ? '中文' : 'EN';
+      document.documentElement.lang = body.dataset.lang === 'en' ? 'en' : 'zh-CN';
+    }
+    sync();
+    btn.addEventListener('click', function () {
+      body.dataset.lang = body.dataset.lang === 'en' ? 'zh' : 'en';
+      try { localStorage.setItem('lang', body.dataset.lang); } catch (e) {}
+      sync();
+    });
+  })();
+</script>
+</body>
+</html>
