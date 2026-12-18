@@ -1,0 +1,7 @@
+Beacon Launcher from https://github.com/BeaconLauncher/BeaconLauncher.github.io (by Dutch Ducks Development, a fork of
+Ampler Launcher by IRV77; skin editor by TheCreationKing), with its Eaglercraft 26.3 and 26.2 (by their authors). Changed for
+栖页 by deploy/ampler/build.mjs: its other clients, Google Tag Manager, the Stats tab, stealth mode, the username generator,
+"Reset Launcher", the Downloads and Mods tabs removed, separate worlds databases, back buttons, and 栖页 1.8.8, 1.12.2 Touch
+(Eaglercraft 1.12.2 u2, eaglercraft1-12-62da5f39.zip, with 栖页 touch controls modelled on the 1.8.8 u53 touch source; the
+button art is u53's assets/eagler/gui/touch_gui.png, an Eaglercraft resource) and 栖页 1.8.8 Forge (EaglercraftX 1.8.8 u53
+unminified + EaglerForge Injector v2.7.97 by the EaglerForge Team, MIT).

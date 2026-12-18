@@ -113,6 +113,11 @@
   /* language switch */
   [data-lang="zh"] .en { display: none; }
   [data-lang="en"] .zh { display: none; }
+  .mc-button {
+    display: inline-block; margin-top: 8px; padding: 12px 28px; border-radius: 8px;
+    background: var(--accent); color: #0f1115; font-family: var(--mono); font-weight: 700;
+  }
+  .mc-button:hover { text-decoration: none; filter: brightness(1.1); }
 </style>
 </head>
 <body data-lang="en">
@@ -231,6 +236,15 @@ java -Xms2G -Xmx4G -jar fabric-server-launch.jar nogui</pre>
       <li>网络基础：端口、端口转发、公网和内网 IP、DNS 记录</li>
       <li>写简单的 Bash 脚本来启动和管理服务器</li>
     </ul>
+  </div>
+</section>
+
+<section id="minecraft">
+  <div class="wrap">
+    <h2>Minecraft</h2>
+    <p class="en">Play in the browser: Eaglercraft 1.8.8, 1.12.2, 26.2 and 26.3.</p>
+    <p class="zh">在浏览器里直接玩：Eaglercraft 1.8.8、1.12.2、26.2 和 26.3。</p>
+    <a class="mc-button" href="/ampler/">Minecraft</a>
   </div>
 </section>
 

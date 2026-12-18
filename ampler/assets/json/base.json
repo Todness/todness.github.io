@@ -1,0 +1,30 @@
+[
+    {
+        "title": "栖页 1.8.8",
+        "version": "1.8.8 · 中文输入 · 现有世界",
+        "icon": "./assets/images/mc-icons/dirt.png",
+        "link": "/game.html?v=u53-qiye-fix2",
+        "active": true
+    },
+    {
+        "title": "1.12.2 Touch",
+        "version": "1.12.2-u2 · 栖页触控",
+        "icon": "./assets/images/mc-icons/grass.png",
+        "link": "./mc/1.12.2-touch/",
+        "active": true
+    },
+    {
+        "title": "Latest release WASM",
+        "version": "26.3-beta-wasm",
+        "icon": "./assets/images/mc-icons/poplar-log-wasm.png",
+        "link": "./mc/26.3-wasm/",
+        "active": true
+    },
+    {
+        "title": "Previous release WASM",
+        "version": "26.2-beta-wasm",
+        "icon": "./assets/images/mc-icons/sulfur-cube-wasm.png",
+        "link": "./mc/26.2-wasm/",
+        "active": true
+    }
+]

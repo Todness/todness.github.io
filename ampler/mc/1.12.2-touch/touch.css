@@ -1,0 +1,27 @@
+html,body,#game_frame,canvas,#qiye112-touch,#qiye112-touch *{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+#qiye112-touch{--u:2.5;--hu:2.5;position:fixed;inset:0;z-index:200;pointer-events:none;user-select:none;-webkit-user-select:none;font:15px system-ui;color:white}
+#qiye112-touch[hidden],#qiye112-touch [hidden]{display:none!important}
+#qiye112-touch button{pointer-events:auto;touch-action:none;cursor:pointer;-webkit-tap-highlight-color:transparent;font:inherit;color:white}
+#qiye112-touch .icon{position:absolute;width:calc(var(--n)*var(--u)*1px);height:calc(var(--n)*var(--u)*1px);border:0;border-radius:0;padding:0;background:none;box-shadow:none}
+#qiye112-touch .icon:focus-visible{outline:2px solid white;outline-offset:3px}
+#qiye112-touch .icon.pressed,#qiye112-touch .icon:active{filter:brightness(.7)}
+#qiye112-touch .art{position:absolute;inset:0;display:block;width:100%;height:100%;image-rendering:pixelated;pointer-events:none}
+/* Positions match the 1.8.8 control table: y counts up from the bottom edge. */
+#qiye112-touch [data-o=bl]{left:calc(var(--x)*var(--u)*1px);bottom:calc(var(--y)*var(--u)*1px)}
+#qiye112-touch [data-o=br]{right:calc(var(--x)*var(--u)*1px);bottom:calc(var(--y)*var(--u)*1px)}
+#qiye112-touch [data-o=tc]{left:calc(50% + (var(--x) - var(--n)/2)*var(--u)*1px);top:calc(var(--y)*var(--u)*1px + env(safe-area-inset-top))}
+#qiye112-touch[data-flying=true] [data-flight]{left:auto;right:calc(64*var(--u)*1px);bottom:calc(64*var(--u)*1px)}
+#qiye112-chat-form{position:absolute;left:0;top:0;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none}
+#qiye112-chat-form input{width:1px;height:1px;border:0;padding:0;font-size:16px;caret-color:transparent;user-select:text;-webkit-user-select:text}
+/* 1.8.8 GuiIngame: the hotbar touch area reaches 12 GUI units above the slots.
+   --hu is the hotbar-region unit: 1.5 GUI units in touch mode, as 1.8.8 draws it. */
+#qiye112-slots{position:absolute;--slot:50px;display:flex;width:calc(var(--slot)*10);height:calc(var(--slot) + 12*var(--hu)*1px);touch-action:none}
+#qiye112-slots button{position:relative;box-sizing:border-box;flex:0 0 var(--slot);width:var(--slot);height:100%;border:0;padding:0;background:transparent}
+#qiye112-slots button:active{background:#ffffff30}
+#qiye112-editor{pointer-events:auto;position:absolute;left:4%;right:4%;top:calc(16px + 36*var(--u)*1px);display:flex;gap:6px;flex-wrap:wrap;padding:10px;background:#222e;border-radius:8px}
+#qiye112-editor input{flex:1;min-width:180px;font:18px system-ui;padding:10px;user-select:text;-webkit-user-select:text}
+#qiye112-editor button{min-height:44px;min-width:50px;padding:8px;border:2px solid #aaa;border-radius:4px;background:#444;color:white}
+/* 1.8.8 GuiIngame interact button: 118 × 20 hotbar units, centred, its top 70 units above the bottom. */
+#qiye112-interact{position:absolute;left:calc(50% - 59*var(--hu)*1px);bottom:calc(50*var(--hu)*1px);width:calc(118*var(--hu)*1px);height:calc(20*var(--hu)*1px);border:0;padding:0;background:none}
+#qiye112-interact span{position:relative;display:block;text-align:center;font:calc(8*var(--hu)*1px)/calc(20*var(--hu)*1px) system-ui,sans-serif;color:#e0e0e0;text-shadow:calc(var(--hu)*1px) calc(var(--hu)*1px) 0 #383838}
+#qiye112-interact.pressed span{color:#ffffa0}
